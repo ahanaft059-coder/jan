@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>৭ ডিসেম্বর ২০২৬ — আমাদের ৪ মাসের গোপন গল্প</title>
+    <style>
+        :root {
+            --bg-ivory: #f6f8fc;
+            --bg-mist: #e8eef7;
+            --bg-rose-tint: #eef1fa;
+            --glass-bg: rgba(255, 255, 255, 0.84);
+            --glass-strong: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(58, 79, 122, 0.16);
+            --glass-shine: rgba(255, 255, 255, 0.96);
+
+            --text-primary: #1c2438;
+            --text-secondary: #4e5b78;
+            --botanical-deep: #2f486d;
+            --botanical-soft: #4c6285;
+            --rose-accent: #5e548e;
+            --rose-soft-bg: rgba(154, 140, 198, 0.2);
+            --gold-star: #c4933f;
+
+            --radius-card: 24px;
+            --radius-pill: 999px;
+            --shadow-card: 0 18px 44px -16px rgba(28, 36, 56, 0.12), 0 4px 14px -4px rgba(47, 72, 109, 0.06);
+            --shadow-elevated: 0 24px 58px -18px rgba(28, 36, 56, 0.18);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background:
+                radial-gradient(circle at 14% 12%, rgba(168, 192, 224, 0.4) 0%, transparent 46%),
+                radial-gradient(circle at 86% 18%, rgba(186, 178, 224, 0.36) 0%, transparent 48%),
+                radial-gradient(circle at 50% 96%, rgba(176, 198, 222, 0.38) 0%, transparent 55%),
+                linear-gradient(165deg, var(--bg-ivory) 0%, var(--bg-mist) 56%, var(--bg-rose-tint) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.82;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        #starlight-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .botanical-leaf {
+            position: fixed;
+            width: clamp(120px, 23vw, 220px);
+            height: auto;
+            opacity: 0.19;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .botanical-top-left {
+            top: -10px;
+            left: -10px;
+        }
+
+        .botanical-bottom-right {
+            bottom: -10px;
+            right: -10px;
+            transform: rotate(180deg);
+        }
+
+        .page-shell {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: clamp(20px, 5vw, 44px) clamp(16px, 4vw, 24px) 84px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-shine);
+            border-radius: var(--radius-card);
+        }
+
+        .unlock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 18% 18%, rgba(168, 192, 224, 0.44) 0%, transparent 50%),
+                radial-gradient(circle at 82% 82%, rgba(186, 178, 224, 0.44) 0%, transparent 50%),
+                rgba(246, 248, 252, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth), visibility 0.65s;
+        }
+
+        .unlock-screen.is-hidden {
+            opacity: 0;
+            transform: scale(1.03);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .unlock-box {
+            width: 100%;
+            max-width: 470px;
+            padding: clamp(26px, 6vw, 40px) clamp(20px, 5vw, 32px);
+            text-align: center;
+            background: var(--glass-strong);
+            border: 1px solid rgba(58, 79, 122, 0.2);
+            box-shadow: var(--shadow-elevated);
+            border-radius: var(--radius-card);
+        }
+
+        .badge-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: rgba(47, 72, 109, 0.08);
+            border: 1px solid rgba(47, 72, 109, 0.18);
+            color: var(--botanical-deep);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .unlock-title {
+            margin-top: 16px;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.32;
+        }
+
+        .unlock-desc {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .stars-row {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .star-tile {
+            appearance: none;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1.5px solid rgba(76, 98, 133, 0.26);
+            border-radius: 18px;
+            padding: 12px 6px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-height: 78px;
+            color: var(--text-secondary);
+            transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .star-tile:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold-star);
+        }
+
+        .star-tile:active {
+            transform: scale(0.95);
+        }
+
+        .star-tile.lit {
+            background: linear-gradient(145deg, #fffdf6 0%, #f5ebd4 100%);
+            border-color: var(--gold-star);
+            color: var(--botanical-deep);
+            box-shadow: 0 8px 20px -6px rgba(196, 147, 63, 0.42);
+        }
+
+        .star-glyph {
+            font-size: 1.45rem;
+            line-height: 1;
+            transition: transform 0.35s var(--ease-smooth);
+        }
+
+        .star-tile.lit .star-glyph {
+            transform: scale(1.15) rotate(12deg);
+            color: var(--gold-star);
+        }
+
+        .star-label {
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+
+        .unlock-counter {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--botanical-deep);
+            font-weight: 600;
+            min-height: 1.3em;
+        }
+
+        .btn-botanical {
+            margin-top: 18px;
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--botanical-deep) 0%, #435f8a 100%);
+            color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 12px 24px -8px rgba(47, 72, 109, 0.45);
+            transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s ease;
+        }
+
+        .btn-botanical:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 28px -8px rgba(47, 72, 109, 0.55);
+        }
+
+        .btn-botanical:active {
+            transform: scale(0.98);
+        }
+
+        .main-content {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+        }
+
+        .main-content.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-card {
+            padding: clamp(26px, 6vw, 40px) clamp(22px, 5vw, 36px);
+            text-align: center;
+        }
+
+        .hero-title {
+            margin-top: 14px;
+            font-size: clamp(1.6rem, 5.2vw, 2.35rem);
+            font-weight: 700;
+            line-height: 1.32;
+            color: var(--text-primary);
+        }
+
+        .hero-title span {
+            color: var(--rose-accent);
+        }
+
+        .hero-subtitle {
+            margin-top: 12px;
+            font-size: clamp(0.96rem, 2.7vw, 1.06rem);
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .meta-row {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .meta-pill {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 13px;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(58, 79, 122, 0.16);
+            color: var(--botanical-soft);
+        }
+
+        .memory-card {
+            margin-top: 22px;
+            padding: clamp(22px, 5vw, 32px) clamp(20px, 5vw, 34px);
+        }
+
+        .memory-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .memory-title {
+            font-size: clamp(1.15rem, 3.6vw, 1.4rem);
+            font-weight: 700;
+            color: var(--botanical-deep);
+        }
+
+        .memory-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--rose-soft-bg);
+            color: var(--rose-accent);
+        }
+
+        .memory-copy {
+            margin-top: 10px;
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            line-height: 1.82;
+        }
+
+        .memory-touch-panel {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(238, 241, 250, 0.9) 100%);
+            border: 1px solid rgba(58, 79, 122, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .memory-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .touch-memory-btn {
+            appearance: none;
+            border: 1.5px solid rgba(94, 84, 142, 0.36);
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--text-primary);
+            border-radius: 16px;
+            padding: 11px 18px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px -8px rgba(94, 84, 142, 0.25);
+            transition: transform 0.2s var(--ease-smooth), border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .touch-memory-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--rose-accent);
+            background: #f7f8fd;
+        }
+
+        .touch-memory-btn:active {
+            transform: scale(0.97);
+        }
+
+        .touch-memory-btn.pulsing {
+            border-color: var(--botanical-deep);
+            background: #eef3fb;
+        }
+
+        .touch-counter {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--botanical-soft);
+        }
+
+        .memory-note {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            padding-top: 10px;
+            border-top: 1px dashed rgba(58, 79, 122, 0.18);
+            line-height: 1.82;
+            transition: opacity 0.25s ease;
+        }
+
+        .letter-wrapper {
+            margin-top: 22px;
+        }
+
+        .letter-trigger-btn {
+            width: 100%;
+            text-align: left;
+            appearance: none;
+            border: 1.5px solid rgba(58, 79, 122, 0.22);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 241, 250, 0.94) 100%);
+            border-radius: var(--radius-card);
+            padding: clamp(22px, 5vw, 32px) clamp(20px, 5vw, 34px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .letter-trigger-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--botanical-deep);
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .letter-trigger-btn:active {
+            transform: scale(0.99);
+        }
+
+        .letter-trigger-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .letter-seal {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            background: var(--rose-soft-bg);
+            color: var(--rose-accent);
+            border: 1px solid rgba(94, 84, 142, 0.24);
+        }
+
+        .letter-trigger-title {
+            display: block;
+            font-size: clamp(1.18rem, 3.8vw, 1.42rem);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .letter-trigger-hint {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        .letter-cta-badge {
+            flex-shrink: 0;
+            padding: 9px 18px;
+            border-radius: var(--radius-pill);
+            background: var(--botanical-deep);
+            color: #ffffff;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .letter-paper {
+            display: none;
+            padding: clamp(28px, 6vw, 48px) clamp(22px, 6vw, 44px);
+            animation: softReveal 0.55s var(--ease-smooth) forwards;
+        }
+
+        .letter-paper.is-open {
+            display: block;
+        }
+
+        @keyframes softReveal {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(58, 79, 122, 0.16);
+        }
+
+        .letter-greeting {
+            font-size: clamp(1.32rem, 4vw, 1.65rem);
+            font-weight: 700;
+            color: var(--botanical-deep);
+        }
+
+        .letter-head-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .letter-date-pill {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--rose-accent);
+            background: var(--rose-soft-bg);
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+        }
+
+        .btn-hide-letter {
+            appearance: none;
+            border: 1px solid rgba(58, 79, 122, 0.22);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-hide-letter:hover {
+            background: rgba(226, 234, 248, 0.85);
+            color: var(--text-primary);
+        }
+
+        .letter-paragraphs {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-size: clamp(1.02rem, 2.8vw, 1.1rem);
+            color: var(--text-primary);
+            line-height: 2;
+        }
+
+        .highlight-slate {
+            color: var(--botanical-deep);
+            font-weight: 600;
+        }
+
+        .highlight-periwinkle {
+            color: var(--rose-accent);
+            font-weight: 600;
+        }
+
+        .letter-closing {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(58, 79, 122, 0.16);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--botanical-deep);
+        }
+
+        .mystery-wrapper {
+            margin-top: 22px;
+        }
+
+        .mystery-card-btn {
+            width: 100%;
+            text-align: center;
+            padding: clamp(24px, 5vw, 32px) clamp(18px, 4vw, 28px);
+            cursor: pointer;
+            border: 1.5px dashed rgba(94, 84, 142, 0.38);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(238, 241, 250, 0.92) 100%);
+            transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .mystery-card-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--rose-accent);
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .mystery-card-btn:active {
+            transform: scale(0.99);
+        }
+
+        .mystery-circle {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--rose-soft-bg);
+            color: var(--rose-accent);
+            font-size: 1.3rem;
+            border: 1px solid rgba(94, 84, 142, 0.25);
+        }
+
+        .mystery-title {
+            font-size: clamp(1.16rem, 3.6vw, 1.38rem);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .mystery-caption {
+            margin-top: 6px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .mystery-pill {
+            margin-top: 14px;
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            background: rgba(94, 84, 142, 0.14);
+            color: var(--rose-accent);
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .video-drawer {
+            display: none;
+            padding: clamp(20px, 5vw, 30px);
+            animation: softReveal 0.55s var(--ease-smooth) forwards;
+        }
+
+        .video-drawer.is-open {
+            display: block;
+        }
+
+        .video-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .video-heading {
+            font-size: 1.14rem;
+            font-weight: 700;
+            color: var(--botanical-deep);
+        }
+
+        .video-stage {
+            position: relative;
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #141c2c;
+            border: 1px solid rgba(58, 79, 122, 0.24);
+        }
+
+        video#anniversary-video {
+            display: block;
+            width: 100%;
+            max-height: 440px;
+            object-fit: contain;
+            background: #111826;
+        }
+
+        .video-note-box {
+            margin-top: 12px;
+            padding: 13px 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(58, 79, 122, 0.15);
+            font-size: 0.87rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .video-actions {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-ghost-botanical {
+            appearance: none;
+            padding: 9px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(58, 79, 122, 0.22);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-primary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-ghost-botanical:hover {
+            background: rgba(226, 234, 248, 0.85);
+        }
+
+        .btn-ghost-botanical:active {
+            transform: scale(0.97);
+        }
+
+        .video-missing-notice {
+            display: none;
+            padding: 26px 18px;
+            text-align: center;
+            color: #f1f5fc;
+            background: linear-gradient(150deg, #1a253a 0%, #273754 100%);
+        }
+
+        .video-missing-notice.show {
+            display: block;
+        }
+
+        .video-missing-notice p {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #d6e0f2;
+            line-height: 1.75;
+        }
+
+        @media (max-width: 480px) {
+            .letter-trigger-btn {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .letter-cta-badge {
+                align-self: flex-end;
+            }
+            .star-tile {
+                min-height: 70px;
+                padding: 10px 4px;
+            }
+            .star-label {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+
+    <svg class="botanical-leaf botanical-top-left" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M12 188C34 126 84 66 184 18" stroke="#2f486d" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M52 135C32 128 20 110 24 92C44 96 56 114 52 135Z" fill="#4c6285"/>
+        <path d="M92 92C72 86 60 68 64 50C84 54 96 72 92 92Z" fill="#2f486d"/>
+        <path d="M134 56C116 52 106 36 110 18C128 22 138 38 134 56Z" fill="#5e548e"/>
+        <path d="M74 114C94 122 114 116 124 100C106 94 84 100 74 114Z" fill="#4c6285"/>
+    </svg>
+
+    <svg class="botanical-leaf botanical-bottom-right" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M12 188C34 126 84 66 184 18" stroke="#2f486d" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M52 135C32 128 20 110 24 92C44 96 56 114 52 135Z" fill="#4c6285"/>
+        <path d="M92 92C72 86 60 68 64 50C84 54 96 72 92 92Z" fill="#2f486d"/>
+        <path d="M134 56C116 52 106 36 110 18C128 22 138 38 134 56Z" fill="#5e548e"/>
+    </svg>
+
+    <div id="unlock-screen" class="unlock-screen" role="dialog" aria-modal="true" aria-labelledby="unlock-heading">
+        <div class="unlock-box">
+            <div class="badge-chip">
+                <span>✦</span>
+                <span>৭ আগস্ট ২০২৬ — ৭ ডিসেম্বর ২০২৬</span>
+            </div>
+
+            <h1 id="unlock-heading" class="unlock-title">
+                আমাদের ৪ মাসের গোপন তারা
+            </h1>
+
+            <p class="unlock-desc">
+                ৭ আগস্ট ২০২৬ থেকে শুরু হওয়া আমাদের গোপন বিয়ের ৪ মাসের ৪টি তারা ছুঁয়ে জ্বালিয়ে দাও, অথবা সরাসরি ভেতরে চলে যাও।
+            </p>
+
+            <div class="stars-row" role="group" aria-label="৪ মাসের ৪টি তারা">
+                <button type="button" class="star-tile" onclick="toggleStarTile(0)" aria-label="১ম মাসের তারা">
+                    <span class="star-glyph">☆</span>
+                    <span class="star-label">১ম মাস</span>
+                </button>
+                <button type="button" class="star-tile" onclick="toggleStarTile(1)" aria-label="২য় মাসের তারা">
+                    <span class="star-glyph">☆</span>
+                    <span class="star-label">২য় মাস</span>
+                </button>
+                <button type="button" class="star-tile" onclick="toggleStarTile(2)" aria-label="৩য় মাসের তারা">
+                    <span class="star-glyph">☆</span>
+                    <span class="star-label">৩য় মাস</span>
+                </button>
+                <button type="button" class="star-tile" onclick="toggleStarTile(3)" aria-label="৪র্থ মাসের তারা">
+                    <span class="star-glyph">☆</span>
+                    <span class="star-label">৪র্থ মাস</span>
+                </button>
+            </div>
+
+            <p id="unlock-counter" class="unlock-counter">০ / ৪টি তারা জ্বলেছে</p>
+
+            <button type="button" class="btn-botanical" onclick="enterAnniversaryPage()">
+                ভেতরে প্রবেশ করো ✦
+            </button>
+        </div>
+    </div>
+
+    <main id="main-content" class="page-shell main-content">
+
+        <header class="glass-card hero-card">
+            <div class="badge-chip">
+                <span>✦</span>
+                <span>৭ ডিসেম্বর ২০২৬ • ৪ মাসের গোপন বিবাহবার্ষিকী</span>
+            </div>
+
+            <h1 class="hero-title">
+                ৭ ডিসেম্বর — আমাদের <span>৪ মাসের গোপন গল্প</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                বাইরের কেউ জানে না, দূরত্ব আর স্ন্যাপচ্যাটের গোপন কথার মাঝেই আমাদের ৪ মাসের শান্ত, সুন্দর সংসার।
+            </p>
+
+            <div class="meta-row">
+                <span class="meta-pill">বিয়ে: ৭ আগস্ট ২০২৬</span>
+                <span class="meta-pill">আজ: ৭ ডিসেম্বর ২০২৬ (৪ মাস)</span>
+                <span class="meta-pill">স্ন্যাপচ্যাটের গোপন কথা</span>
+            </div>
+        </header>
+
+        <section class="glass-card memory-card" aria-label="৯ অক্টোবর ২০২৬-এর স্মৃতি">
+            <div class="memory-top">
+                <h2 class="memory-title">৯ অক্টোবর ২০২৬ — হাতের বাহুতে আলতো ছোঁয়া</h2>
+                <span class="memory-badge">10 Minute School অনুষ্ঠান</span>
+            </div>
+
+            <p class="memory-copy">
+                আমরা আলাদা থাকি, আমাদের সব গোপন কথা আর খুনসুটি চলে স্ন্যাপচ্যাটে। সেদিন ভিড়ের মাঝে শুধু তোমার হাতের বাহুতে আলতো করে ছুঁয়ে দেখার সেই মুহূর্তটি আজও চুপিসাড়ে মনে পড়ে।
+            </p>
+
+            <div class="memory-touch-panel">
+                <div class="memory-controls">
+                    <button id="touch-memory-btn" type="button" class="touch-memory-btn" onclick="triggerUpperArmMemory()">
+                        <span>✦</span>
+                        <span>সেই ছোঁয়া অনুভব করো</span>
+                    </button>
+                    <span id="touch-counter" class="touch-counter">স্মৃতি ছোঁয়া হয়েছে: ০ বার</span>
+                </div>
+
+                <p id="memory-note" class="memory-note">
+                    “৯ অক্টোবর ২০২৬-এর সেই সংবর্ধনা অনুষ্ঠানে প্রথমবার তোমাকে সামনে দেখেছিলাম—হাত ধরিনি, শুধু তোমার হাতের বাহুতে আলতো করে ছুঁয়ে দেখেছিলাম।”
+                </p>
+            </div>
+        </section>
+
+        <section class="letter-wrapper" aria-label="গোপন চিঠি">
+            <button id="letter-trigger-btn" type="button" class="letter-trigger-btn" onclick="revealLetterSheet()" aria-expanded="false" aria-controls="letter-paper">
+                <span class="letter-trigger-left">
+                    <span class="letter-seal">✉</span>
+                    <span>
+                        <span class="letter-trigger-title">গোপন চিঠি</span>
+                        <span class="letter-trigger-hint">৪ মাস পূর্তির চিঠিটি লুকানো আছে—ক্লিক করলেই সামনে আসবে</span>
+                    </span>
+                </span>
+                <span class="letter-cta-badge">চিঠিটি খুলুন</span>
+            </button>
+
+            <article id="letter-paper" class="glass-card letter-paper" aria-hidden="true">
+                <div class="letter-head">
+                    <h2 class="letter-greeting">প্রিয় বউ,</h2>
+                    <div class="letter-head-right">
+                        <span class="letter-date-pill">৭ ডিসেম্বর ২০২৬</span>
+                        <button type="button" class="btn-hide-letter" onclick="hideLetterSheet()">চিঠি লুকাও</button>
+                    </div>
+                </div>
+
+                <div class="letter-paragraphs">
+                    <p>
+                        আজ ৭ ডিসেম্বর ২০২৬—আমাদের গোপন বিয়ের পূর্ণ চার মাস হয়ে গেল। এই কয়দিনে মন থেকে খুব চেষ্টা করেছি তোমাকে ভালো রাখতে, একটুখানি হ্যাপি রাখতে; তারপরও যদি না বুঝে বা ভুলে কোনো কষ্ট দিয়ে থাকি, কিংবা কোনো ভুল করে থাকি, আমাকে মন থেকে মাফ করে দিও।
+                    </p>
+
+                    <p>
+                        আমরা আলাদা থাকি, আমাদের সব গোপন কথা, অভিমান আর মিষ্টি খুনসুটি চলে স্ন্যাপচ্যাটে। দূরে থাকলেও প্রতিটা দিন তোমার কথা খুব মনে পড়ে; স্ন্যাপে তোমার ছোট্ট মেসেজগুলো পেলেই দিনটা কেমন যেন হালকা আর সুন্দর হয়ে যায়। সত্যি বলতে, <span class="highlight-periwinkle">তুমি অনেক সুন্দরী</span>, একদম <span class="highlight-slate">পুকি গুণবতী</span>, আমার <span class="highlight-periwinkle">বেস্ট বউ</span> আর <span class="highlight-slate">আমার ঘরের লক্ষ্মী</span>।
+                    </p>
+
+                    <p>
+                        মাঝে মাঝে তোমার রূপ আর মিষ্টি স্বভাব নিয়ে তোমাকে একটু লজ্জা দিতে খুব ভালো লাগে। যখন ভাবি তোমার মিষ্টি লজ্জা পাওয়ার কথা, তখন নিজের ভেতরেও কেমন যেন একটু লজ্জা আর ব্লাশি একটা অনুভূতি জমে ওঠে। আর সত্যি কথা বলতে, তোমার কথা ভাবতে ভাবতে বা তোমার কাছাকাছি থাকার কল্পনায় লাজুকভাবেই <span class="highlight-periwinkle">কিছু কিস আশা করি</span>—একদম চুপচাপ, মিষ্টি আর শুধু আমাদের দুজনের মতো করে।
+                    </p>
+
+                    <p>
+                        আজকের দিনে বিশেষভাবে মনে পড়ছে <span class="highlight-periwinkle">৯ অক্টোবর ২০২৬</span>-এর কথা—10 Minute School-এর সেই অনুষ্ঠানে প্রথমবার তোমাকে সামনে দেখেছিলাম। সেদিন হাত ধরিনি, শুধু <span class="highlight-slate">তোমার হাতের বাহুতে আলতো করে ছুঁয়ে দেখেছিলাম</span>; সেই ছোট্ট ছোঁয়াটার অনুভূতি আজও খুব আপন হয়ে আছে, ভাবলেই একটু লজ্জা আর নরম ভালো লাগা কাজ করে।
+                    </p>
+
+                    <p>
+                        তোমাকে ঘিরে আমার অনেক স্বপ্ন জমে আছে, বউ। একদিন সব দূরত্ব আর লুকোচুরি কাটিয়ে দুজনে <span class="highlight-slate">অনেক দূরে যাব</span>, যেখানে আশপাশের কোনো তাড়াহুড়ো থাকবে না, শুধু আমরা দুজন থাকব আর নিজেদের মতো করে সময় কাটাব। জীবনের <span class="highlight-periwinkle">সব কষ্ট আর সুখ একসাথে নেব</span>, যেকোনো <span class="highlight-slate">বিপদের পাশে থাকব</span> শক্ত হয়ে, কখনো একে অপরের হাত ছাড়ব না।
+                    </p>
+
+                    <p>
+                        আমাদের ভবিষ্যতের দিনগুলো নিয়েও কত কী ভাবি—সময় হলে দুজনে মিলে আমাদের <span class="highlight-periwinkle">বাচ্চা বড় করব</span> অনেক যত্ন, ধৈর্য আর ভালোবাসা দিয়ে। পাশাপাশি <span class="highlight-slate">সিলেটে ঘুরতে যাওয়ার</span> ইচ্ছেটাও খুব জমে আছে—সবুজ পাহাড়, চা-বাগান আর বৃষ্টির মাঝে দুজনে পাশাপাশি হাঁটব। আর আজকের দিনে বা সামনের পথচলায় <span class="highlight-periwinkle">পড়াশোনায় সাহায্য করা</span> নিয়েও সবসময় পাশে থাকব; একে অপরকে বুঝে নিয়ে, ভরসা দিয়ে আমরা এগিয়ে যাব।
+                    </p>
+
+                    <p>
+                        শুভ ৪ মাস, আমার বউ। এমনই থেকো, নিজের যত্ন নিও, আর সবসময় ভালো থেকো।
+                    </p>
+                </div>
+
+                <div class="letter-closing">
+                    <span>ইতি, তোমার বর</span>
+                    <span>৭ ডিসেম্বর ২০২৬</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="mystery-wrapper" aria-label="শেষের ছোট্ট পাতা">
+            <div id="mystery-card-btn" class="glass-card mystery-card-btn" role="button" tabindex="0" onclick="revealHiddenClip()" onkeydown="if(event.key==='Enter'||event.key===' ') revealHiddenClip()">
+                <div class="mystery-circle">✦</div>
+                <h2 class="mystery-title">শেষের ছোট্ট পাতাটা ছুঁয়ে দেখো</h2>
+                <p class="mystery-caption">
+                    চিঠির শেষে আরও একটা ছোট্ট পাতা রাখা আছে—ট্যাপ করলেই খুলবে।
+                </p>
+                <span class="mystery-pill">ছুঁয়ে দেখো</span>
+            </div>
+
+            <div id="video-drawer" class="glass-card video-drawer">
+                <div class="video-top-bar">
+                    <h2 class="video-heading">ছোট্ট একটি পাতা</h2>
+                </div>
+
+                <div class="video-stage">
+                    <video
+                        id="anniversary-video"
+                        src="video_1.mp4"
+                        muted
+                        playsinline
+                        controls
+                        preload="metadata"
+                    ></video>
+
+                    <div id="video-missing-notice" class="video-missing-notice">
+                        <strong><code>video_1.mp4</code> ফাইলটি এখনো পাওয়া যায়নি</strong>
+                        <p>
+                            <code>index.html</code>-এর ঠিক পাশেই <code>video_1.mp4</code> ফাইলটি রেখে রিলোড করো। GitHub-এ প্রকাশ করার সময় একই ফোল্ডারে দুটি ফাইল একসাথে রাখলেই এটি দেখা যাবে।
+                        </p>
+                    </div>
+                </div>
+
+                <div class="video-note-box">
+                    এই ভিডিও ক্লিপটিতে আলাদা কোনো অডিও বা সাউন্ড ট্র্যাক নেই—নীরবেই প্লে হবে। GitHub রিপোজিটরিতে <code>index.html</code> এবং <code>video_1.mp4</code> ফাইল দুটি একই ফোল্ডারে রাখলে প্লেব্যাক ঠিকমতো কাজ করবে।
+                </div>
+
+                <div class="video-actions">
+                    <button type="button" class="btn-ghost-botanical" onclick="toggleSilentVideo()">
+                        চালু / থামাও
+                    </button>
+                    <button type="button" class="btn-ghost-botanical" onclick="replaySilentVideo()">
+                        শুরু থেকে দেখো
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Ambient starlight particles
+        (function startStarlightParticles() {
+            const canvas = document.getElementById('starlight-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            const particles = Array.from({ length: 34 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 1 + Math.random() * 2,
+                alpha: 0.2 + Math.random() * 0.5,
+                dAlpha: (Math.random() * 0.008 + 0.003) * (Math.random() > 0.5 ? 1 : -1),
+                vy: -0.1 - Math.random() * 0.18,
+                periwinkle: Math.random() > 0.65
+            }));
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            function tick() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.alpha += p.dAlpha;
+                    if (p.alpha >= 0.78 || p.alpha <= 0.15) {
+                        p.dAlpha *= -1;
+                    }
+                    p.y += p.vy;
+                    if (p.y < -8) {
+                        p.y = height + 8;
+                        p.x = Math.random() * width;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.periwinkle
+                        ? `rgba(94, 84, 142, ${p.alpha})`
+                        : `rgba(76, 98, 133, ${p.alpha})`;
+                    ctx.fill();
+                }
+                window.requestAnimationFrame(tick);
+            }
+
+            tick();
+        })();
+
+        // 4-star unlock flow with zero-dependency Web Audio chime
+        const starLitFlags = [false, false, false, false];
+        let isMainVisible = false;
+        let audioCtx = null;
+
+        function playStarChime(stepIndex) {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const notes = [523.25, 587.33, 659.25, 783.99];
+                const freq = notes[stepIndex % notes.length];
+                const now = audioCtx.currentTime;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.035, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.34);
+            } catch (e) {}
+        }
+
+        function toggleStarTile(index) {
+            const tiles = document.querySelectorAll('.star-tile');
+            const tile = tiles[index];
+            if (!tile) return;
+
+            starLitFlags[index] = !starLitFlags[index];
+            const lit = starLitFlags[index];
+
+            tile.classList.toggle('lit', lit);
+            const glyph = tile.querySelector('.star-glyph');
+            if (glyph) {
+                glyph.textContent = lit ? '★' : '☆';
+            }
+            if (lit) {
+                playStarChime(index);
+            }
+
+            const litCount = starLitFlags.filter(Boolean).length;
+            const counterEl = document.getElementById('unlock-counter');
+            if (counterEl) {
+                counterEl.textContent =
+                    litCount === 4
+                        ? '৪ / ৪টি তারা জ্বলে গেছে! পাতা খুলছে...'
+                        : `${litCount} / ৪টি তারা জ্বলেছে`;
+            }
+
+            if (litCount === 4) {
+                window.setTimeout(() => {
+                    enterAnniversaryPage();
+                }, 420);
+            }
+        }
+
+        function enterAnniversaryPage() {
+            if (isMainVisible) return;
+            isMainVisible = true;
+
+            const screen = document.getElementById('unlock-screen');
+            const mainEl = document.getElementById('main-content');
+
+            if (screen) screen.classList.add('is-hidden');
+            if (mainEl) mainEl.classList.add('is-visible');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // October 9 upper-arm touch memory interaction
+        const memoryLines = [
+            '“৯ অক্টোবর ২০২৬-এর সেই সংবর্ধনা অনুষ্ঠানে প্রথমবার তোমাকে সামনে দেখেছিলাম—হাত ধরিনি, শুধু তোমার হাতের বাহুতে আলতো করে ছুঁয়ে দেখেছিলাম।”',
+            '“হাজার মানুষের ভিড়ে সেদিন ওই একটিমাত্র আলতো ছোঁয়াই চুপিসাড়ে মনে গেঁথে গিয়েছিল।”',
+            '“দূরত্ব আর স্ন্যাপচ্যাটের গোপন কথার মাঝেও ৯ অক্টোবরের সেই মুহূর্তটি আজও খুব আপন।”'
+        ];
+        let upperArmTapCount = 0;
+        let pulseTimer = null;
+
+        function triggerUpperArmMemory() {
+            upperArmTapCount += 1;
+
+            const countEl = document.getElementById('touch-counter');
+            if (countEl) {
+                countEl.textContent = `স্মৃতি ছোঁয়া হয়েছে: ${upperArmTapCount} বার`;
+            }
+
+            const btnEl = document.getElementById('touch-memory-btn');
+            if (btnEl) {
+                btnEl.classList.add('pulsing');
+                if (pulseTimer) window.clearTimeout(pulseTimer);
+                pulseTimer = window.setTimeout(() => {
+                    btnEl.classList.remove('pulsing');
+                }, 420);
+            }
+
+            const noteEl = document.getElementById('memory-note');
+            if (noteEl) {
+                const nextText = memoryLines[upperArmTapCount % memoryLines.length];
+                noteEl.style.opacity = '0.45';
+                window.setTimeout(() => {
+                    noteEl.textContent = nextText;
+                    noteEl.style.opacity = '1';
+                }, 140);
+            }
+
+            try {
+                if (navigator.vibrate) {
+                    navigator.vibrate(35);
+                }
+            } catch (e) {}
+        }
+
+        // Hidden letter reveal and hide controls
+        function revealLetterSheet() {
+            const trigger = document.getElementById('letter-trigger-btn');
+            const paper = document.getElementById('letter-paper');
+
+            if (trigger) {
+                trigger.style.display = 'none';
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+            if (paper) {
+                paper.classList.add('is-open');
+                paper.setAttribute('aria-hidden', 'false');
+                paper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function hideLetterSheet() {
+            const trigger = document.getElementById('letter-trigger-btn');
+            const paper = document.getElementById('letter-paper');
+
+            if (paper) {
+                paper.classList.remove('is-open');
+                paper.setAttribute('aria-hidden', 'true');
+            }
+            if (trigger) {
+                trigger.style.display = 'flex';
+                trigger.setAttribute('aria-expanded', 'false');
+                trigger.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Silent video reveal and playback controls
+        let boundVideoError = false;
+
+        function attachVideoFallback(videoEl) {
+            if (!videoEl || boundVideoError) return;
+            boundVideoError = true;
+
+            const notice = document.getElementById('video-missing-notice');
+
+            videoEl.addEventListener('error', () => {
+                videoEl.style.display = 'none';
+                if (notice) notice.classList.add('show');
+            });
+
+            videoEl.addEventListener('loadedmetadata', () => {
+                videoEl.style.display = 'block';
+                if (notice) notice.classList.remove('show');
+            });
+        }
+
+        function revealHiddenClip() {
+            const trigger = document.getElementById('mystery-card-btn');
+            const drawer = document.getElementById('video-drawer');
+            const videoEl = document.getElementById('anniversary-video');
+
+            if (trigger) trigger.style.display = 'none';
+            if (drawer) {
+                drawer.classList.add('is-open');
+                drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            if (videoEl) {
+                attachVideoFallback(videoEl);
+                videoEl.muted = true;
+                try {
+                    const p = videoEl.play();
+                    if (p && typeof p.catch === 'function') {
+                        p.catch(() => {});
+                    }
+                } catch (err) {}
+            }
+        }
+
+        function toggleSilentVideo() {
+            const videoEl = document.getElementById('anniversary-video');
+            if (!videoEl) return;
+            attachVideoFallback(videoEl);
+
+            try {
+                if (videoEl.paused) {
+                    videoEl.muted = true;
+                    const p = videoEl.play();
+                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                } else {
+                    videoEl.pause();
+                }
+            } catch (err) {}
+        }
+
+        function replaySilentVideo() {
+            const videoEl = document.getElementById('anniversary-video');
+            if (!videoEl) return;
+            attachVideoFallback(videoEl);
+
+            try {
+                videoEl.currentTime = 0;
+                videoEl.muted = true;
+                const p = videoEl.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            } catch (err) {}
+        }
+    </script>
+</body>
+</html>
