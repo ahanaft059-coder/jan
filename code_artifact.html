@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>৪ মাসের গোপন চিঠি — ৭ ডিসেম্বর</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                        serifBn: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        midnightTeal: '#0b192c',
+                        deepLagoon: '#12263f',
+                        roseQuartz: '#f4acb7',
+                        softPeach: '#ffcad4',
+                        mintAurora: '#72efdd',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at 20% 15%, #173452 0%, #0b192c 52%, #07111f 100%);
+            font-family: 'Hind Siliguri', sans-serif;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Starlit Canvas */
+        #starlight-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Subtle Ambient Aurora Glows */
+        .aurora-top {
+            position: fixed;
+            top: -12%;
+            right: -10%;
+            width: 320px;
+            height: 320px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(114, 239, 221, 0.14) 0%, transparent 70%);
+            filter: blur(40px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .aurora-bottom {
+            position: fixed;
+            bottom: -12%;
+            left: -10%;
+            width: 340px;
+            height: 340px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(244, 172, 183, 0.16) 0%, transparent 70%);
+            filter: blur(45px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Starlit Glass Card */
+        .starlit-glass {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(18, 38, 63, 0.72) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 172, 183, 0.28);
+            box-shadow: 0 22px 48px -12px rgba(3, 8, 18, 0.75);
+        }
+
+        /* Envelope Seal Pulse */
+        @keyframes moonPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(114, 239, 221, 0.35); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(114, 239, 221, 0); }
+        }
+        .moon-seal {
+            animation: moonPulse 2.4s infinite ease-in-out;
+        }
+
+        /* Smooth Letter Reveal */
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .letter-appear {
+            animation: fadeSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center px-4 py-10 sm:py-14 selection:bg-roseQuartz/30 selection:text-white">
+
+    <!-- Background Orbs & Starlight -->
+    <div class="aurora-top" aria-hidden="true"></div>
+    <div class="aurora-bottom" aria-hidden="true"></div>
+    <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300 transform translate-y-3 opacity-0 w-11/12 max-w-sm">
+        <div class="bg-[#12263f]/95 backdrop-blur-xl border border-mintAurora/45 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5">
+            <span class="text-lg shrink-0">👻💌</span>
+            <p id="toast-text" class="text-xs sm:text-sm font-medium leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-xl mx-auto">
+
+        <!-- ==================== STEP 1: SEALED MOONLIT ENVELOPE ==================== -->
+        <section id="envelope-cover" class="starlit-glass rounded-3xl p-7 sm:p-10 text-center space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-mintAurora/30 text-mintAurora text-xs font-semibold">
+                <span>🌙 ৭ ডিসেম্বর</span>
+                <span>•</span>
+                <span>আমাদের ৪ মাস</span>
+            </div>
+
+            <div class="space-y-2">
+                <h1 class="font-serifBn text-2xl sm:text-4xl font-bold text-white leading-snug">
+                    শুধুমাত্র আমার বউয়ের জন্য
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-sm mx-auto leading-relaxed">
+                    বাইরের কেউ জানে না, কেবল রাতের চাঁদ, স্ন্যাপচ্যাটের গোপন চ্যাট আর আমরা দুজনই জানি—আজ আমাদের বিয়ের পূর্ণ <strong>৪ মাস</strong>।
+                </p>
+            </div>
+
+            <!-- Open Letter Button -->
+            <div class="pt-2">
+                <button type="button" onclick="openSecretLetter()" class="moon-seal w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-roseQuartz via-[#e5989b] to-mintAurora text-midnightTeal flex flex-col items-center justify-center shadow-xl active:scale-95 transition-transform cursor-pointer">
+                    <span class="text-2xl">✉️</span>
+                    <span class="text-xs font-bold mt-0.5">চিঠি খোলো</span>
+                </button>
+            </div>
+
+            <p class="text-[11px] text-slate-400">
+                খামে ট্যাপ করে আজকের চিঠিটি পড়ো ✨
+            </p>
+        </section>
+
+        <!-- ==================== STEP 2: THE SINGLE INTIMATE LETTER ==================== -->
+        <article id="secret-letter-view" class="hidden letter-appear starlit-glass rounded-3xl p-6 sm:p-10 space-y-6">
+            
+            <!-- Letter Header -->
+            <div class="border-b border-white/15 pb-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-semibold text-mintAurora block">৭ ডিসেম্বর • ৪ মাসের গোপন বিবাহবার্ষিকী</span>
+                    <h2 class="font-serifBn text-xl sm:text-2xl font-bold text-white mt-1">
+                        প্রিয় বউ,
+                    </h2>
+                </div>
+                <span class="text-2xl">🌙💍</span>
+            </div>
+
+            <!-- Letter Body -->
+            <div class="font-serifBn space-y-4 text-slate-100 text-[15.5px] sm:text-[17px] leading-[1.95] text-justify">
+                <p>
+                    আজ ৭ ডিসেম্বর—আমাদের গোপন বিয়ের পূর্ণ চারটি মাস। ভাবতেই কেমন অদ্ভুত সুন্দর লাগে, তাই না? বাইরের পৃথিবীর কেউ জানে না, কোনো বড় আয়োজনও হয়নি—তবুও চারটি মাস ধরে তুমি আমার জীবনের সবচেয়ে পবিত্র সত্য, আমার বউ।
+                </p>
+                <p>
+                    আমরা এখনো আলাদা থাকি, আমাদের সব কথা, রাগ-অভিমান আর খুনসুটি চলে শুধু <span class="text-mintAurora font-semibold">স্ন্যাপচ্যাটের (Snap)</span> পর্দায়। সারাদিনের ব্যস্ততার মাঝে স্ন্যাপে তোমার একটা ছোট্ট মেসেজ বা স্ন্যাপ এলেই মনে হয়, দূরত্বটা আসলে কিছুই না—তুমি ঠিক আমার পাশেই আছো।
+                </p>
+                <p>
+                    জানো, আজকের দিনে সবচেয়ে বেশি মনে পড়ছে <span class="text-softPeach font-semibold">৯ অক্টোবর</span>—10 Minute School-এর কৃতী শিক্ষার্থী সংবর্ধনা অনুষ্ঠানের সেই মুহূর্তটার কথা। হাজারো মানুষের ভিড়ে সেদিনই প্রথম এবং একমাত্রবার তোমাকে সামনাসামনি দেখেছিলাম। আর সেদিন আমি তোমার হাতও ধরিনি—শুধু <span class="text-softPeach font-semibold">তোমার হাতের বাহুতে আলতো করে ছুঁয়ে দেখেছিলাম</span>। বিশ্বাস করো বউ, ওই একটিমাত্র নিষ্পাপ স্পর্শের অনুভূতি আজও আমার আঙুলে লেগে আছে।
+                </p>
+                <p>
+                    তোমার ওই মিষ্টি হাসি আর সুন্দর মুখটা মনে পড়লে গোপনে থাকার সব চাপ এক নিমিষে হালকা হয়ে যায়। আল্লাহ আমাদের এই পবিত্র বন্ধনকে সারাজীবন অটুট রাখুন। খুব তাড়াতাড়ি আলাদা থাকার এই প্রহর ফুরিয়ে যাবে, আর স্ন্যাপের পর্দা ছাড়িয়ে আমরা এক ছাদের নিচে থাকব ইনশাআল্লাহ।
+                </p>
+                <p class="text-roseQuartz font-semibold pt-1">
+                    শুভ ৪ মাস, আমার প্রাণপ্রিয় বউ। ভালো থেকো, আর ঠিক এভাবেই হাসতে থেকো।
+                </p>
+            </div>
+
+            <!-- Signature -->
+            <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs sm:text-sm">
+                <span class="font-serifBn font-bold text-mintAurora">ইতি, শুধুই তোমার বর ❤️</span>
+                <span class="text-slate-400">৭ ডিসেম্বর</span>
+            </div>
+
+            <!-- Clean One-Click Reply Box for Snapchat -->
+            <div class="bg-[#07111f]/75 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3">
+                <label for="snap-reply-input" class="block text-xs font-semibold text-softPeach">
+                    স্ন্যাপে আমাকে উত্তর পাঠাতে চাইলে নিচে লেখো অথবা সরাসরি কপি করো:
+                </label>
+                <textarea id="snap-reply-input" rows="2" placeholder="তোমার মনের কথা লেখো বউ (না লিখলেও নিচের বাটনে চাপ দিলে সুন্দর উত্তর কপি হয়ে যাবে)..." class="w-full rounded-xl bg-white/5 border border-white/15 focus:border-mintAurora focus:outline-none p-3 text-xs sm:text-sm text-white placeholder-slate-400 leading-relaxed"></textarea>
+                
+                <button type="button" onclick="copyReplyForSnap()" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-mintAurora via-[#a8dadc] to-roseQuartz text-midnightTeal font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <span>উত্তর কপি করে স্ন্যাপে পাঠাও 👻💌</span>
+                </button>
+            </div>
+
+        </article>
+
+    </main>
+
+    <script>
+        /* ==================== STARLIGHT BACKGROUND ==================== */
+        function initStars() {
+            const canvas = document.getElementById('starlight-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w = (canvas.width = window.innerWidth);
+            let h = (canvas.height = window.innerHeight);
+
+            window.addEventListener('resize', () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            const stars = Array.from({ length: 42 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: 0.8 + Math.random() * 1.8,
+                alpha: 0.25 + Math.random() * 0.65,
+                step: (Math.random() * 0.014 + 0.005) * (Math.random() > 0.5 ? 1 : -1),
+                tint: Math.random() > 0.5 ? '114, 239, 221' : '244, 172, 183'
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                stars.forEach(s => {
+                    s.alpha += s.step;
+                    if (s.alpha >= 0.9 || s.alpha <= 0.15) s.step *= -1;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${s.tint}, ${s.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        /* ==================== OPEN LETTER ==================== */
+        function openSecretLetter() {
+            const cover = document.getElementById('envelope-cover');
+            const letter = document.getElementById('secret-letter-view');
+            cover.classList.add('hidden');
+            letter.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ==================== COPY REPLY FOR SNAPCHAT ==================== */
+        function copyTextSafe(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                return true;
+            } catch (e) {
+                return false;
+            } finally {
+                document.body.removeChild(ta);
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = msg;
+            box.classList.remove('hidden');
+            requestAnimationFrame(() => box.classList.remove('translate-y-3', 'opacity-0'));
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-3', 'opacity-0');
+                setTimeout(() => box.classList.add('hidden'), 300);
+            }, 3400);
+        }
+
+        function copyReplyForSnap() {
+            const customNote = document.getElementById('snap-reply-input').value.trim();
+            const replyMessage = customNote
+                ? `শুভ ৪ মাস আমার প্রিয় বর! ❤️ তোমার চিঠিটা পড়ে মনটা ভরে গেছে। ${customNote}`
+                : `শুভ ৪ মাস আমার প্রিয় বর! ❤️ তোমার চিঠিটা পড়ে মনটা ভরে গেছে—৯ অক্টোবরের সেই হাতের বাহুতে ছোঁয়া আর স্ন্যাপের সব কথা আমার জীবনের সেরা পাওয়া! 🥰💍`;
+
+            if (copyTextSafe(replyMessage)) {
+                showToast('উত্তর কপি হয়েছে! এখন স্ন্যাপচ্যাটে পেস্ট করে পাঠিয়ে দাও 👻❤️');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initStars);
+    </script>
+</body>
+</html>
